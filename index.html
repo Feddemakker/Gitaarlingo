@@ -14,7 +14,11 @@
     <header class="balk">
       <!-- Elke letter in een eigen <span>, zo krijgt elke letter een eigen kleur -->
       <h1 class="titel">🎸 <span>G</span><span>i</span><span>t</span><span>a</span><span>a</span><span>r</span><span>l</span><span>i</span><span>n</span><span>g</span><span>o</span></h1>
-      <div class="sterren">⭐ <span id="aantal-sterren">0</span></div>
+      <!-- Tellers: sterren, en hoeveel dagen op rij jullie geoefend hebben -->
+      <div class="tellers">
+        <div class="sterren" title="Sterren">⭐ <span id="aantal-sterren">0</span></div>
+        <div class="sterren dagen" title="Dagen op rij geoefend">🔥 <span id="aantal-dagen">0</span></div>
+      </div>
     </header>
 
     <div class="wereld">
@@ -51,9 +55,27 @@
 
       <!-- Het poppetje dat over het pad loopt -->
       <div id="poppetje">🧒</div>
+
+      <!-- Het gedeelde huisdiertje: groeit als jullie samen oefenen -->
+      <button id="huisdier" class="huisdier" title="Jullie huisdiertje">
+        <span id="huisdier-plaatje" class="huisdier-plaatje">🥚</span>
+        <span class="huisdier-balk"><span id="huisdier-vulling" class="huisdier-vulling"></span></span>
+      </button>
     </div>
 
+    <button id="spelers-knop" class="klein-knop" title="Wie doen er mee?">👥</button>
     <button id="opnieuw" class="klein-knop" title="Opnieuw beginnen">↺</button>
+  </section>
+
+  <!-- ===== SCHERM: wie doen er mee? (namen en plaatjes) ===== -->
+  <section id="spelers" class="scherm">
+    <header class="balk">
+      <button class="terug-knop">⬅<kbd class="toets">Esc</kbd></button>
+      <h2>👥</h2>
+      <span></span>
+    </header>
+    <!-- script.js maakt hier een kaartje per speler -->
+    <div id="spelers-lijst" class="spelers-lijst"></div>
   </section>
 
   <!-- ===== SCHERM 2: eiland Stemhut (gitaar stemmen) ===== -->
@@ -122,9 +144,12 @@
       <div class="voortgang"></div>
     </header>
 
+    <div class="beurt"></div>
+
     <!-- Luisterknop: speel het ritme nog een keer -->
     <div class="opdracht">
       <button class="luister-knop" title="Luister">👂<kbd class="toets">Enter</kbd></button>
+      <span class="mic-meter" title="Zo hard hoort de microfoon je">🎤<span class="mic-balk"><span class="mic-vulling"></span></span></span>
     </div>
 
     <!-- Hier zet script.js de kokosnoten neer (1 kokosnoot = 1 tokkel) -->
@@ -144,15 +169,47 @@
       <div class="voortgang"></div>
     </header>
 
+    <div class="beurt"></div>
+
     <div class="opdracht">
       <button class="luister-knop" title="Luister">👂<kbd class="toets">Enter</kbd></button>
+      <!-- Alleen zichtbaar als je zelf speelt -->
+      <span class="mic-meter alleen-spelen" title="Zo hard hoort de microfoon je">🎤<span class="mic-balk"><span class="mic-vulling"></span></span></span>
+      <button id="akkoord-overslaan" class="klein-rond alleen-spelen" title="Overslaan">⏭</button>
     </div>
 
-    <!-- Twee keuzes: klinkt het akkoord blij of verdrietig? -->
+    <!-- Deel 1: luisteren. Klinkt het akkoord blij of verdrietig? -->
     <div class="keuzes">
       <button class="keuze" data-soort="blij">😊<small>E</small><kbd class="toets">←</kbd></button>
       <button class="keuze" data-soort="sip">😢<small>Em</small><kbd class="toets">→</kbd></button>
     </div>
+
+    <!-- Deel 2: zelf spelen. Zo zet je je vingers (script.js tekent het) -->
+    <div class="akkoord-speel">
+      <div id="akkoord-naam" class="akkoord-naam">Em 😢</div>
+      <div id="grip" class="grip"></div>
+      <div id="akkoord-hint" class="stem-hint">🎸 ?</div>
+    </div>
+  </section>
+
+  <!-- ===== SCHERM 6: eiland Liedjesstrand ===== -->
+  <section id="strand" class="scherm">
+    <header class="balk">
+      <button class="terug-knop">⬅<kbd class="toets">Esc</kbd></button>
+      <h2>🎵</h2>
+      <div class="voortgang"></div>
+    </header>
+
+    <div class="beurt"></div>
+
+    <div class="opdracht">
+      <span id="lied-naam" class="lied-naam"></span>
+      <button class="luister-knop" title="Zo klinkt deze regel">🔊<kbd class="toets">Enter</kbd></button>
+      <span class="mic-meter" title="Zo hard hoort de microfoon je">🎤<span class="mic-balk"><span class="mic-vulling"></span></span></span>
+    </div>
+
+    <!-- De regel van het liedje: één blokje per stukje (script.js vult het) -->
+    <div id="liedregel" class="liedregel"></div>
   </section>
 
   <!-- ===== Feestje als je een ster verdient ===== -->
@@ -160,6 +217,16 @@
     <div class="feest-ster">⭐</div>
     <p>Super!</p>
     <button id="verder" class="grote-knop">➜<kbd class="toets">Enter</kbd></button>
+  </div>
+
+  <!-- ===== Vraag: echt opnieuw beginnen? ===== -->
+  <div id="opnieuw-vraag" class="feest verborgen">
+    <div class="feest-ster">↺🏝️</div>
+    <p>Opnieuw?</p>
+    <div class="ja-nee">
+      <button id="opnieuw-ja" class="grote-knop">✅<kbd class="toets">Enter</kbd></button>
+      <button id="opnieuw-nee" class="grote-knop nee">❌<kbd class="toets">Esc</kbd></button>
+    </div>
   </div>
 
   <!-- ===== Melding als de microfoon niet mag of niet werkt ===== -->

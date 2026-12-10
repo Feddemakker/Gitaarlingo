@@ -600,6 +600,264 @@ button {
   text-shadow: none;
 }
 
+/* ===== Tellers op de kaart (sterren en dagen op rij) ===== */
+.tellers { display: flex; gap: 12px; }
+.sterren.dagen { background: var(--oranje); }
+
+/* Knoppen rechtsonder op de kaart naast elkaar */
+#spelers-knop { right: 84px; }
+
+/* Korte melding midden in beeld */
+.melding {
+  position: fixed;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 20px 40px;
+  border-radius: 30px;
+  font-size: 2.5rem;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+  z-index: 20;
+}
+
+/* ===== Het huisdiertje (rechtsboven op de kaart, waar nog plek is) ===== */
+.huisdier {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  width: 130px;
+  padding: 8px 8px 12px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 5px solid #fff;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 4;
+}
+.huisdier-plaatje { font-size: 4.2rem; line-height: 1; position: relative; }
+.huisdier-balk {
+  width: 100%;
+  height: 14px;
+  border-radius: 8px;
+  background: #ddd;
+  overflow: hidden;
+}
+.huisdier-vulling {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--rood), var(--oranje), var(--geel), var(--groen), var(--blauw), var(--paars));
+  transition: width 0.6s;
+}
+/* Vandaag nog niet geoefend: het huisdiertje slaapt */
+.huisdier.slaapt .huisdier-plaatje { filter: saturate(0.4); }
+.huisdier.slaapt .huisdier-plaatje::after {
+  content: "💤";
+  position: absolute;
+  font-size: 1.8rem;
+  right: -26px;
+  top: -14px;
+  animation: zweef 2s ease-in-out infinite;
+}
+@keyframes zweef { 50% { transform: translateY(-8px); } }
+.huisdier.hupje { animation: hupje 0.5s; }
+@keyframes hupje { 40% { transform: translateY(-24px) rotate(-6deg); } }
+.huisdier.groeit { animation: groeit 1.4s; }
+@keyframes groeit {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.6) rotate(-8deg); box-shadow: 0 0 40px 10px var(--geel); }
+  60%  { transform: scale(1.4) rotate(8deg); }
+  100% { transform: scale(1); }
+}
+
+/* ===== Wie doen er mee? (spelers-scherm) ===== */
+#spelers { background: linear-gradient(135deg, var(--groen), var(--blauw)); }
+.spelers-lijst {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 20px;
+}
+.speler-kaart {
+  position: relative;
+  width: 260px;
+  padding: 20px;
+  border-radius: 36px;
+  background: #fff;
+  border: 6px solid #fff;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.speler-kaart.doet-niet-mee { opacity: 0.55; }
+.speler-plaatje {
+  font-size: 5.5rem;
+  background: var(--zand);
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+}
+.speler-plaatje:active { transform: scale(0.92); }
+.speler-naam {
+  width: 100%;
+  font: inherit;
+  font-size: 1.6rem;
+  text-align: center;
+  border: 4px solid #ddd;
+  border-radius: 20px;
+  padding: 6px 10px;
+  user-select: text;
+}
+.speler-naam:focus { outline: none; border-color: var(--blauw); }
+.speler-rol { font-size: 1.4rem; }
+.speler-mee {
+  position: absolute;
+  right: -14px;
+  top: -14px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 2rem;
+  background: var(--geel);
+  border: 4px solid #fff;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Vraag "opnieuw?" ===== */
+.ja-nee { display: flex; gap: 40px; }
+.grote-knop.nee { background: var(--rood); box-shadow: 0 9px 0 #a3002a; }
+
+/* ===== Palmritme: de knop wipt even als er een tokkel geteld wordt ===== */
+.tokkel-knop.tik { animation: tik 0.2s; }
+@keyframes tik { 50% { transform: scale(0.9); } }
+
+/* ===== Akkoordkasteel: luisteren of zelf spelen ===== */
+.akkoord-speel { display: none; }
+#kasteel .alleen-spelen { display: none; }
+#kasteel.speel-stap .keuzes { display: none; }
+#kasteel.speel-stap .akkoord-speel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+#kasteel.speel-stap .mic-meter.alleen-spelen { display: inline-flex; }
+#kasteel.speel-stap .klein-rond.alleen-spelen { display: inline-block; }
+
+.akkoord-naam {
+  font-size: 3.4rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* De greep: een stukje gitaarhals met 3 vakjes. Links de "kop" (witte balk). */
+.grip {
+  width: min(80vw, 640px);
+  padding: 8px 0;
+  border-radius: 20px;
+  border: 6px solid #fff;
+  border-left: 20px solid #fff;
+  background: linear-gradient(90deg, #5c2a08, var(--hout), #5c2a08);
+}
+.grip.fout { animation: nee 0.4s; }
+.grip-rij {
+  position: relative;
+  display: flex;
+  height: 44px;
+}
+/* De snaar zelf: een gekleurde lijn dwars over de vakjes */
+.grip-rij::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--dikte);
+  transform: translateY(-50%);
+  background: var(--kleur);
+  border-radius: 6px;
+}
+.grip-vak {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 6px solid #d9d9d9; /* het metalen fretje */
+}
+.vinger {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  border: 6px solid;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  animation: klop 1.2s ease-in-out infinite;
+}
+
+/* ===== Liedjesstrand ===== */
+#strand { background: linear-gradient(#7fdcff, #c9f3ff 45%, #fff1b8 75%, var(--zand)); } /* lucht en zand */
+.lied-naam {
+  font-size: 1.8rem;
+  color: var(--tekst);
+  text-shadow: none;
+}
+.liedregel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px;
+}
+.lied-blok {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transform: scale(0.9);
+  transition: transform 0.2s;
+}
+/* De kleur blijft altijd precies de snaarkleur; alleen de tekst is nog wat lichter */
+.lied-blok .lied-tekst { opacity: 0.5; }
+.lied-blok.nu .lied-tekst, .lied-blok.gespeeld .lied-tekst, .lied-blok.voorbeeld .lied-tekst { opacity: 1; }
+.lied-kleur {
+  width: 150px;
+  height: 120px;
+  border-radius: 28px;
+  border: 6px solid #fff;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+}
+.lied-tekst {
+  font-size: 1.8rem;
+  color: var(--tekst);
+  text-align: center;
+}
+/* Dit blokje is nu aan de beurt: groot en gloeiend */
+.lied-blok.nu { transform: scale(1.15); }
+.lied-blok.nu .lied-kleur { animation: gloei 0.9s ease-in-out infinite; }
+.lied-blok.gespeeld .lied-kleur::after { content: "✅"; font-size: 2rem; }
+.lied-blok.gespeeld .lied-kleur { display: flex; align-items: flex-start; justify-content: flex-end; }
+.lied-blok.voorbeeld { transform: scale(1.05); }
+.lied-blok.fout { animation: nee 0.4s; }
+
 /* ===== Toetsplaatjes (alleen op een laptop/computer) =====
    Kleine "toetsjes" die laten zien welke toets je kunt indrukken.
    Op een tablet (geen muis) zijn ze onzichtbaar. */
@@ -619,7 +877,7 @@ button {
 }
 /* De toetsjes op ronde knoppen hangen onder de knop */
 .luister-knop .toets, .terug-knop .toets,
-.tokkel-knop .toets, .grote-knop .toets, .keuze .toets {
+.tokkel-knop .toets, .grote-knop .toets, .keuze .toets, .klein-rond .toets {
   position: absolute;
   left: 50%;
   bottom: -14px;
@@ -653,4 +911,13 @@ button {
   .tokkel-knop { width: 180px; height: 180px; font-size: 6rem; }
   .keuze { width: 150px; height: 190px; font-size: 5.5rem; }
   .kokosnoot { font-size: 4rem; }
+  .lied-kleur { width: 70px; height: 70px; }
+  .lied-tekst { font-size: 1.1rem; }
+  .liedregel { gap: 8px; }
+  .huisdier { width: 96px; }
+  .huisdier-plaatje { font-size: 3rem; }
+  .tellers .sterren { font-size: 1.4rem; padding: 4px 12px; }
 }
+
+/* Palmritme: wat ruimte tussen de luisterknop en de kokosnoten */
+#palm .opdracht { margin-bottom: 18px; }
