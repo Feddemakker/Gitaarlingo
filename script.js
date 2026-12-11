@@ -62,7 +62,7 @@ const EILANDEN = [
 const STANDAARD_SPELERS = [
   { emoji: "👨", naam: "Fedde", mee: true },  // grote gitaar
   { emoji: "👧", naam: "Fika",  mee: true },  // kleine gitaar
-  { emoji: "🧒", naam: "Kleintje",      mee: false, klein: true },
+  { emoji: "🧒", naam: "Cis",   mee: false, klein: true },  // de jongste
 ];
 
 // Plaatjes waaruit je kunt kiezen (tik op het plaatje om te wisselen)
