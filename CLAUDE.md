@@ -57,6 +57,9 @@ Geen AI/externe dienst in de app zelf.
   alleen rood/geel/blauw, en doet mee met luisteren in het Akkoordkasteel. Niet bij stemmen.
 - Eiland 0 "Stemhut" 🔧 (echte gitaar): eerst grote, dan kleine gitaar stemmen,
   snaar voor snaar, met een meter (te laag / goed / te hoog). Beide klaar = ster.
+  Een getekende gitaar (SVG, `tekenStemGitaar` + `STEM_TEKENING`) laat zien welke
+  snaar en welk stemknopje aan de beurt zijn (3 knopjes boven, 3 onder);
+  gestemde snaren krijgen ✅ in hun knopje. Tik op snaar/knopje = die snaar kiezen.
 - Eiland 1 "Regenboogsnaren" 🌈 (echte gitaar): de leraar noemt een kleur,
   je speelt die losse snaar; 4 goed (om de beurt) = ster.
 - Eiland 2 "Palmritme" 🌴 (echte gitaar): de app tokkelt een ritme (2–4 keer),

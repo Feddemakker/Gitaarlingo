@@ -492,29 +492,47 @@ button {
 .stem-snaren {
   display: flex;
   justify-content: center;
-  gap: 18px;
-  padding: 18px;
+  padding: 6px 12px;
 }
-.stem-snaar {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  border: 5px solid #fff;
-  font-size: 1.8rem;
-  color: #fff;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
-  opacity: 0.6;
+
+/* De getekende gitaar in de Stemhut */
+.stem-gitaar {
+  width: min(94vw, 900px);
+  height: auto;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.2));
 }
-.stem-snaar.nu { opacity: 1; transform: scale(1.3); animation: klop 1.2s ease-in-out infinite; }
-.stem-snaar.gestemd { opacity: 1; }
-.stem-snaar.gestemd::after {   /* vinkje als de snaar gestemd is */
-  content: "✅";
-  position: absolute;
-  right: -12px;
-  top: -12px;
-  font-size: 1.6rem;
+.stem-groep { cursor: pointer; transition: opacity 0.3s; }
+/* Is er een snaar gekozen? Dan worden de andere wat lichter */
+.heeft-doel .stem-groep { opacity: 0.45; }
+.heeft-doel .stem-groep.nu,
+.heeft-doel .stem-groep.gestemd { opacity: 1; }
+.stem-letter {
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  fill: #fff;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.stem-vink { font-size: 26px; text-anchor: middle; display: none; pointer-events: none; }
+.stem-groep.gestemd .stem-vink { display: inline; }
+.stem-groep.gestemd:not(.nu) .stem-letter { display: none; }
+/* De snaar die je nu stemt: dikker en gloeiend */
+.stem-groep.nu .stem-lijn {
+  stroke-width: 9;
+  animation: snaar-gloei 1.2s ease-in-out infinite;
+}
+/* En zijn stemknopje knippert en wordt groter */
+.stem-groep.nu .stem-knopje {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: knopje-klop 1.2s ease-in-out infinite;
+}
+@keyframes snaar-gloei {
+  50% { filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px #fff); }
+}
+@keyframes knopje-klop {
+  50% { transform: scale(1.25); stroke: #ffe14d; }
 }
 
 .meter {
