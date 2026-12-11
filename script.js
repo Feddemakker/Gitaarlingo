@@ -60,9 +60,9 @@ const EILANDEN = [
 // Speler 2 is de jongste: die doet mee als je dat aanzet (klappen, één snaar).
 // Namen en plaatjes kun je veranderen met de 👥-knop op de kaart.
 const STANDAARD_SPELERS = [
-  { emoji: "🧑", naam: "Grote gitaar",  mee: true },
-  { emoji: "👧", naam: "Kleine gitaar", mee: true },
-  { emoji: "🧒", naam: "Kleintje",      mee: false, klein: true },
+  { emoji: "👨", naam: "Fedde", mee: true },  // grote gitaar
+  { emoji: "👧", naam: "Fika",  mee: true },  // kleine gitaar
+  { emoji: "🧒", naam: "Cis",   mee: false, klein: true },  // de jongste
 ];
 
 // Plaatjes waaruit je kunt kiezen (tik op het plaatje om te wisselen)
@@ -627,15 +627,73 @@ let gestemd = [];        // welke snaren zijn klaar (true/false)
 const ZUIVER = 7;        // binnen 7 centen = goed gestemd
 const VASTHOUDEN = 12;   // zo vaak achter elkaar goed (±0,6 seconde)
 
-// Maak de 6 rondjes één keer aan. Tik erop = die snaar stemmen.
-SNAREN.forEach((snaar, nr) => {
-  const knop = document.createElement("button");
-  knop.className = "stem-snaar";
-  knop.style.background = snaar.kleur;
-  knop.textContent = snaar.naam;
-  knop.addEventListener("click", () => kiesStemSnaar(nr));
-  stemSnarenVak.appendChild(knop);
-});
+// ---- De getekende gitaar ----
+// We tekenen een gitaar met SVG: een plaatje dat uit vormen bestaat (lijnen, rondjes).
+// Het tekenvel is 1000 breed en 300 hoog. Links de kop met stemknopjes,
+// in het midden de hals, rechts een stukje van de klankkast.
+// Net als bij Regenboogsnaren zit de dikste (rode) snaar bovenaan.
+//
+// Per snaar: y = hoogte op de hals, knopX = waar het stemknopje zit,
+// boven = zit het knopje aan de bovenkant (dikke snaren) of de onderkant (dunne)?
+// (Zo zit het ook op een echte akoestische gitaar: 3 knopjes boven, 3 onder.
+//  De snaar die het verst van de hals zit, gaat naar het knopje dat het verst weg zit.)
+const STEM_TEKENING = [
+  { y: 108, knopX: 70,  boven: true  }, // E (rood)
+  { y: 125, knopX: 130, boven: true  }, // A (oranje)
+  { y: 142, knopX: 190, boven: true  }, // D (geel)
+  { y: 158, knopX: 190, boven: false }, // G (groen)
+  { y: 175, knopX: 130, boven: false }, // B (blauw)
+  { y: 192, knopX: 70,  boven: false }, // e (paars)
+];
+
+// Plekken van de fretjes (de metalen streepjes op de hals)
+const FRETJES = [318, 382, 442, 498, 550, 598, 642, 684, 722];
+
+function tekenStemGitaar() {
+  // De vaste delen: klankkast, klankgat, kam, hals, fretjes, kop, topkam
+  let svg = `
+    <svg viewBox="0 0 1000 300" class="stem-gitaar" role="img" aria-label="Gitaar">
+      <ellipse cx="1010" cy="150" rx="290" ry="185" fill="#e0a85a" stroke="#7a3e10" stroke-width="8"/>
+      <circle cx="800" cy="150" r="62" fill="#3b1d08" stroke="#7a3e10" stroke-width="10"/>
+      <rect x="880" y="92" width="26" height="116" rx="8" fill="#5c2a08"/>
+      <rect x="250" y="98" width="500" height="104" fill="#6b3412"/>
+      ${FRETJES.map(x => `<rect x="${x}" y="98" width="5" height="104" fill="#d9d9d9"/>`).join("")}
+      <path d="M252,98 L70,68 Q22,62 22,108 L22,192 Q22,238 70,232 L252,202 Z" fill="#4a230a"/>
+      <rect x="244" y="96" width="12" height="108" rx="3" fill="#fff6dd"/>`;
+
+  // Per snaar: een groepje met de lijn, het stemknopje, de letter en een vinkje
+  // (is de snaar gestemd, dan staat er ✅ in het knopje in plaats van de letter)
+  SNAREN.forEach((snaar, nr) => {
+    const t = STEM_TEKENING[nr];
+    const paalY = t.boven ? 92 : 208;   // het paaltje waar de snaar omheen zit
+    const knopY = t.boven ? 36 : 264;   // het knopje waaraan je draait
+    const dikte = Math.max(2.5, snaar.dikte / 5);
+    svg += `
+      <g class="stem-groep" data-nr="${nr}">
+        <line x1="${t.knopX}" y1="${paalY}" x2="${t.knopX}" y2="${knopY}" stroke="#bbb" stroke-width="8"/>
+        <polyline class="stem-lijn" points="900,${t.y} 250,${t.y} ${t.knopX},${paalY}"
+                  fill="none" stroke="${snaar.kleur}" stroke-width="${dikte}" stroke-linecap="round"/>
+        <circle cx="${t.knopX}" cy="${paalY}" r="7" fill="#eee"/>
+        <ellipse class="stem-knopje" cx="${t.knopX}" cy="${knopY}" rx="22" ry="28"
+                 fill="${snaar.kleur}" stroke="#fff" stroke-width="5"/>
+        <text x="${t.knopX}" y="${knopY + 9}" class="stem-letter">${snaar.naam}</text>
+        <text x="${t.knopX}" y="${knopY + 10}" class="stem-vink">✅</text>
+        <line class="stem-raak" x1="250" y1="${t.y}" x2="900" y2="${t.y}" stroke="transparent" stroke-width="16"/>
+      </g>`;
+  });
+  svg += `</svg>`;
+  stemSnarenVak.innerHTML = svg;
+
+  // Tik op een snaar of een knopje = die snaar stemmen
+  stemSnarenVak.querySelectorAll(".stem-groep").forEach(groep => {
+    groep.addEventListener("click", () => kiesStemSnaar(Number(groep.dataset.nr)));
+  });
+}
+
+tekenStemGitaar();
+
+// Alle 6 snaar-groepjes, zodat we ze kunnen laten oplichten (nr 0 t/m 5)
+const stemGroepen = [...stemSnarenVak.querySelectorAll(".stem-groep")];
 
 async function startStemhut() {
   stemGitaar = 0;
@@ -659,9 +717,10 @@ function kiesStemSnaar(nr) {
   stemSnaar = nr;
   stemGoedTeller = 0;
   stemMetingen = [];
-  [...stemSnarenVak.children].forEach((knop, i) => {
-    knop.classList.toggle("nu", i === nr);
-    knop.classList.toggle("gestemd", gestemd[i]);
+  stemSnarenVak.classList.add("heeft-doel"); // de andere snaren worden dan wat lichter
+  stemGroepen.forEach((groep, i) => {
+    groep.classList.toggle("nu", i === nr);
+    groep.classList.toggle("gestemd", gestemd[i]);
   });
   toonNaald(null);
   const snaar = SNAREN[nr];
@@ -717,7 +776,7 @@ function stemLuister({ freq }) {
 function snaarGestemd() {
   wachten = true;
   gestemd[stemSnaar] = true;
-  stemSnarenVak.children[stemSnaar].classList.add("gestemd");
+  stemGroepen[stemSnaar].classList.add("gestemd");
   speelJippie();
   setTimeout(() => {
     wachten = false;

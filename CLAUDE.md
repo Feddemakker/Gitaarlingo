@@ -50,13 +50,16 @@ Geen AI/externe dienst in de app zelf.
 ## Spelopzet
 - Kronkelpad met 5 eilanden. Alleen het eerste is open. Ster = volgende eiland open.
 - Spelers (`SPELERS`, aan te passen met de 👥-knop op de kaart: naam en plaatje):
-  0 = grote gitaar, 1 = kleine gitaar (doen altijd mee),
-  2 = de jongste (3,5 jaar; doet mee als je dat aanzet). Om de beurt via `volgendeSpeler`.
+  0 = Fedde (grote gitaar), 1 = Fika (kleine gitaar) (doen altijd mee),
+  2 = Cis, de jongste (3,5 jaar; doet mee als je dat aanzet). Om de beurt via `volgendeSpeler`.
   Gitaren: standaardstemming E A D G B E (ook de kleine gitaar).
 - De jongste: klapt mee bij Palmritme en Liedjesstrand, krijgt bij Regenboogsnaren
   alleen rood/geel/blauw, en doet mee met luisteren in het Akkoordkasteel. Niet bij stemmen.
 - Eiland 0 "Stemhut" 🔧 (echte gitaar): eerst grote, dan kleine gitaar stemmen,
   snaar voor snaar, met een meter (te laag / goed / te hoog). Beide klaar = ster.
+  Een getekende gitaar (SVG, `tekenStemGitaar` + `STEM_TEKENING`) laat zien welke
+  snaar en welk stemknopje aan de beurt zijn (3 knopjes boven, 3 onder);
+  gestemde snaren krijgen ✅ in hun knopje. Tik op snaar/knopje = die snaar kiezen.
 - Eiland 1 "Regenboogsnaren" 🌈 (echte gitaar): de leraar noemt een kleur,
   je speelt die losse snaar; 4 goed (om de beurt) = ster.
 - Eiland 2 "Palmritme" 🌴 (echte gitaar): de app tokkelt een ritme (2–4 keer),
