@@ -60,8 +60,8 @@ const EILANDEN = [
 // Speler 2 is de jongste: die doet mee als je dat aanzet (klappen, één snaar).
 // Namen en plaatjes kun je veranderen met de 👥-knop op de kaart.
 const STANDAARD_SPELERS = [
-  { emoji: "🧑", naam: "Grote gitaar",  mee: true },
-  { emoji: "👧", naam: "Kleine gitaar", mee: true },
+  { emoji: "👨", naam: "Fedde", mee: true },  // grote gitaar
+  { emoji: "👧", naam: "Fika",  mee: true },  // kleine gitaar
   { emoji: "🧒", naam: "Kleintje",      mee: false, klein: true },
 ];
 
